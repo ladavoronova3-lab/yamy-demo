@@ -80,13 +80,16 @@ header nav a:not([href="#sizes"]){display:none}
 #request textarea{background:#fff;border:1px solid #92a2b0;margin-top:10px}
 #request label{font-weight:600}
 #request small,.privacy{display:block;font-size:14px;margin-top:14px}
-#request .send{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+
 #request [hidden]{display:none}
-#share:not([hidden])+#copy{background:transparent;text-decoration:underline;padding:12px 0}
-#share:not([hidden])+#copy:after{display:none}
-#request .cta{gap:14px}
-@media(max-width:800px){#request{gap:14px}#request .send{gap:6px}}
-</style><div class="v-page"><header><b class="logo"><i></i>Смотровые ямы</b><nav><a href="#steps">Этапы</a><a href="#models">Подбор</a><a href="#sizes">Размеры</a><a href="#request">Запрос</a></nav></header>
+#order input{display:block;max-width:none;background:white;border:1px solid #92a2b0;margin:8px 0 18px;padding:14px}
+#request #message{min-height:338px}
+#order .cta{width:100%;justify-content:center;margin-top:20px}
+#order small{margin:0 0 14px;color:#425569}
+#order output{font-weight:600}
+#order #copy{text-decoration:underline;padding:12px 0}
+@media(max-width:800px){#request{gap:16px}#request #message{min-height:410px}}
+</style><div class="v-page"><header><b class="logo"><i></i>Смотровые ямы</b><nav><a href="#steps">Этапы</a><a href="#models">Подбор</a><a href="#sizes">Размеры</a><a href="#request">Заказ</a></nav></header>
 <section class="hero" data-v-act="flow"><article><h1>Смотровые ямы для гаража</h1><p>Обслуживание автомобиля в собственном гараже.<br>Для тех, кто привык делать сам.</p><a class="cta" href="#models">Узнать цену</a></article>
 <figure class="scene"><img src="assets/measure.webp" width="1448" height="1086" alt="Рабочий измеряет ширину смотровой ямы рулеткой"><div class="diagram" hidden><svg viewBox="0 0 760 610" role="img" aria-label="Схема смотровой ямы с рёбрами жёсткости и лестницей"><defs>
 <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#84949f"/><stop offset="1" stop-color="#1d2c35"/></linearGradient><linearGradient id="inside" x2="0" y2="1"><stop stop-color="#26353b"/><stop offset="1" stop-color="#819295"/></linearGradient><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="17"/></filter></defs>
@@ -110,10 +113,17 @@ header nav a:not([href="#sizes"]){display:none}
 <form><h2>Размеры ямы</h2><p>Введите желаемые размеры самой ямы в миллиметрах. Значения появятся на схеме.</p>
 <div id="selection"></div>
 <label>Длина<input required type="number" min="1" max="99999" inputmode="numeric" aria-label="Длина, мм" placeholder="–"> мм</label><label>Ширина<input required type="number" min="1" max="99999" inputmode="numeric" aria-label="Ширина, мм" placeholder="–"> мм</label><label>Глубина<input required type="number" min="1" max="99999" inputmode="numeric" aria-label="Глубина, мм" placeholder="–"> мм</label>
-<button class="cta">Узнать цену</button></form></section>
-<section data-v-act="flow" id="request" class="chapter"><div><h2>Запрос цены</h2><p>Проверьте размеры и добавьте пожелания. Скопируйте запрос и отправьте его продавцу в удобном мессенджере.</p>
-<label for="note">Комментарий к заказу</label><textarea id="note" maxlength="500" placeholder="Например, нужна ли лестница или крышка"></textarea></div>
-<div><label for="message">Сообщение продавцу</label><textarea readonly id="message" aria-label="Текст запроса"></textarea><div class="send"><button class="cta" hidden id="share">Поделиться</button><button class="cta" id="copy">Скопировать запрос</button></div><small>Демоверсия · Получателя выбираете вы. Сайт сам заявку не отправляет. Не указывайте личные данные в комментарии.</small><a class="privacy" href="assets/politika.html" target="_blank" rel="noopener">Политика конфиденциальности</a><output aria-live="polite"></output></div></section>
+<button class="cta">Перейти к заказу</button></form></section>
+<section data-v-act="flow" id="request" class="chapter"><div><h2>Ваш заказ</h2><p>Проверьте размеры и комплектацию перед заказом.</p>
+<label for="message">Запрос продавцу</label><textarea readonly id="message"></textarea></div>
+<form id="order" autocomplete="off">
+<label for="client">Имя</label><input id="client" required maxlength="80" placeholder="Как к вам обращаться?">
+<label for="phone">Телефон</label><input id="phone" type="tel" required maxlength="25" placeholder="+7 (___) ___-__-__">
+<label for="note">Комментарий к заказу</label><textarea id="note" maxlength="500" placeholder="Например, нужна ли лестница или крышка"></textarea>
+<small>Демоверсия. Используйте тестовые данные. Кнопка подготовит заказ без отправки продавцу.</small>
+<a class="privacy" href="assets/politika.html" target="_blank" rel="noopener">Политика конфиденциальности</a>
+<button class="cta" type="submit">Заказать</button>
+<output aria-live="polite"></output><button id="copy" hidden type="button">Скопировать заказ</button></form></section>
 <footer id="contacts"><b>Смотровые ямы для гаража</b><a href="assets/politika.html" target="_blank" rel="noopener">Политика конфиденциальности</a><a href="#models">К выбору марки</a></footer></div>
 <script src="vibe.js"></script><script>
 let art=''
@@ -151,19 +161,26 @@ labels[i].textContent=val||names[i]
 labels[i].setAttribute('fill',val?'#ffac79':'#e4edf6')
 return names[i]+' – '+(val||'уточнить')})
 msg.value=['Здравствуйте! Подберите смотровую яму для гаража.',brand==='Сравнить все'?'Прошу сравнить модели трёх производителей.':'Производитель – '+brand+'.',mat==='Посоветовать'?'Посоветуйте материал корпуса.':'Предпочтительный материал – '+mat.toLowerCase()+'.',...dims,note.value.trim(),'Пришлите, пожалуйста, чертёж, комплектацию и цену. Сколько отдельно стоят доставка и монтаж?'].filter(Boolean).join('\n')
-statusEl.textContent=''
+statusEl.textContent='';document.querySelector('#copy').hidden=true
 }
 all('.tabs').forEach((group,i)=>{group.firstElementChild.setAttribute('aria-pressed','true');for(const b of group.children)b.onclick=()=>{if(b.getAttribute('aria-pressed')==='true')return;for(const t of group.children)t.setAttribute('aria-pressed',t===b);if(!i)fields.forEach(f=>f.value='');update()}})
 for(const f of [...fields,note])f.oninput=update
 update()
-document.querySelector('form').onsubmit=e=>{e.preventDefault();location.hash='request';msg.focus()}
-
-const shareButton=document.querySelector('#share')
-if(navigator.share){
-shareButton.hidden=false
-shareButton.onclick=async()=>{statusEl.textContent='';try{await navigator.share({text:msg.value})}catch(e){if(e.name!=='AbortError')statusEl.textContent='Скопируйте запрос и вставьте его в сообщение.'}}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();location.hash='request';document.querySelector('#client').focus({preventScroll:true})}
+const customer=document.querySelector('#client'),phone=document.querySelector('#phone'),copyBtn=document.querySelector('#copy')
+for(const el of [customer,phone])el.oninput=()=>{el.setCustomValidity('');update()}
+document.querySelector('#order').onsubmit=e=>{
+e.preventDefault()
+if(!document.querySelector('#sizes form').reportValidity())return
+if(!customer.value.trim()){customer.setCustomValidity('Укажите имя');customer.reportValidity();return}
+if(!/^\+?[\d ()-]+$/.test(phone.value.trim())||!/^\d{7,15}$/.test(phone.value.replace(/\D/g,''))){phone.setCustomValidity('Проверьте номер телефона');phone.reportValidity();return}
+update()
+msg.value+='\nИмя – '+customer.value.trim()+'\nТелефон – '+phone.value.trim()
+statusEl.textContent='Заказ подготовлен. В демоверсии он не отправлен продавцу.'
+copyBtn.hidden=false
+copyBtn.scrollIntoView({block:'nearest'})
 }
-document.querySelector('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg.value);statusEl.textContent='Запрос скопирован'}catch{msg.select();statusEl.textContent='Скопируйте выделенный текст'}}
+copyBtn.onclick=async()=>{try{await navigator.clipboard.writeText(msg.value);statusEl.textContent='Заказ скопирован. Отправьте его продавцу самостоятельно.'}catch{msg.select();statusEl.textContent='Скопируйте выделенный текст'}}
 document.querySelector('.switch').onclick=function(){
 const pic=document.querySelector('.scene img')
 pic.hidden=!pic.hidden
